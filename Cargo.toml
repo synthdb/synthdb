@@ -9,6 +9,7 @@ homepage = "https://github.com/synthdb/synthdb"
 readme = "README.md"
 keywords = ["database", "postgres", "synthetic-data", "seeding", "testing"]
 categories = ["command-line-utilities", "development-tools::testing"]
+exclude = [".github/**", ".sqlx/**"]
 
 [dependencies]
 # Async Runtime

@@ -23,3 +23,4 @@ Also:
 - Table/column identifiers are quoted in sampled and generated SQL.
 - `--version` now reports the real crate version.
 - README advanced options now list only flags that actually exist.
+- Upgraded sqlx 0.7 to 0.8: 0.7 no longer compiles on current Rust.

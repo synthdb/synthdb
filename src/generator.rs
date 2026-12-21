@@ -1,4 +1,4 @@
-use crate::schema::{Table, Column};
+use crate::schema::{quote_ident, Column, Table};
 use rand::Rng;
 use rand::seq::SliceRandom;
 use anyhow::Result;
@@ -614,13 +614,15 @@ impl TopologicalSorter {
 
 pub struct Generator {
     tables: Vec<Table>,
+    schema_name: String,
     pk_storage: HashMap<String, Vec<String>>,
 }
 
 impl Generator {
-    pub fn new(tables: Vec<Table>) -> Self {
-        Self { 
+    pub fn new(tables: Vec<Table>, schema_name: String) -> Self {
+        Self {
             tables,
+            schema_name,
             pk_storage: HashMap::new(),
         }
     }
@@ -629,7 +631,7 @@ impl Generator {
         let file = File::create(output_file)?;
         let mut writer = BufWriter::new(file);
         
-        writeln!(writer, "-- SynthDB Deep Learning AI Generator v14.0")?;
+        writeln!(writer, "-- SynthDB v{} (schema: {})", env!("CARGO_PKG_VERSION"), self.schema_name)?;
         writeln!(writer, "-- Generated: {} (UTC)", Utc::now().format("%Y-%m-%d %H:%M:%S"))?;
         writeln!(writer, "-- Rows per table: {}", row_count)?;
         writeln!(writer, "-- AI: Deep Semantic Analysis, Pattern Recognition, Context Learning")?;
@@ -649,8 +651,15 @@ impl Generator {
             
             writeln!(writer, "-- Data for {}", table.table_name)?;
             
-            let col_names: Vec<String> = table.columns.iter().map(|c| c.name.clone()).collect();
-            writeln!(writer, "INSERT INTO {} ({}) VALUES", table.table_name, col_names.join(", "))?;
+            let col_names: Vec<String> =
+                table.columns.iter().map(|c| quote_ident(&c.name)).collect();
+            writeln!(
+                writer,
+                "INSERT INTO {}.{} ({}) VALUES",
+                quote_ident(&self.schema_name),
+                quote_ident(&table.table_name),
+                col_names.join(", ")
+            )?;
 
             let mut table_pks = Vec::new();
 

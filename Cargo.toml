@@ -1,6 +1,6 @@
 [package]
 name = "synthdb"
-version = "0.1.3"
+version = "0.1.4"
 edition = "2021"
 description = "The Universal Database Seeder. Production-grade synthetic data generator for PostgreSQL. Zero config, context-aware."
 license = "MIT"
@@ -15,25 +15,19 @@ categories = ["command-line-utilities", "development-tools::testing"]
 tokio = { version = "1.0", features = ["full"] }
 
 # Database
-sqlx = { version = "0.7", features = ["runtime-tokio-native-tls", "postgres", "json"] }
+sqlx = { version = "0.8", features = ["runtime-tokio", "tls-native-tls", "postgres", "json"] }
 
 # CLI & UI
 clap = { version = "4.4", features = ["derive"] }
-indicatif = "0.17"
-console = "0.15"
-inquire = "0.7"
 
 # Core Logic
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 petgraph = "0.6"
-futures = "0.3"
 anyhow = "1.0"
 
 # Randomness & Data
 rand = "0.8"
-rand_distr = "0.4"
-regex = "1.9"
 fake = { version = "2.9", features = ["derive", "random_color"] }
 chrono = "0.4"
 uuid = { version = "1.4", features = ["v4", "fast-rng"] }

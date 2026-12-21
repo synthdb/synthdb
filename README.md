@@ -161,17 +161,19 @@ psql -d my_staging_db -f seed.sql
 ### 🔧 Advanced Options
 
 ```bash
-# Generate data directly to database (no SQL file)
-synthdb clone --url "postgres://..." --rows 5000 --execute
+# Seed a non-public schema
+synthdb clone --url "postgres://..." --schema my_app
 
-# Specify custom row counts per table
-synthdb clone --url "postgres://..." --config counts.json
-
-# Exclude specific tables
+# Exclude specific tables (`*` is a wildcard). Migration history tables
+# such as flyway_schema_history are always excluded.
 synthdb clone --url "postgres://..." --exclude "logs,temp_*"
 
-# Set data locale
-synthdb clone --url "postgres://..." --locale "en_GB"
+# Overwrite the output file if it already exists
+# (without --force, SynthDB refuses to overwrite)
+synthdb clone --url "postgres://..." --output seed.sql --force
+
+# Analyze only, generate nothing
+synthdb clone --url "postgres://..." --dry-run
 ```
 
 ---
